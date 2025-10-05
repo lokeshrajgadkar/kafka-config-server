@@ -1,0 +1,24 @@
+spring:
+#  application:
+#    name: kafka-config
+#  profiles:
+#    active: dev
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/lokeshrajgadkar/kafka-config/
+          clone-on-start: true
+          skipSslValidation: false
+          label: master
+          timeout: 10
+          default-label: master
+          search-paths: kafka-config
+server:
+  port: 8888
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: 'refresh'
+#spring.cloud.config.server.git.default-label=dev
